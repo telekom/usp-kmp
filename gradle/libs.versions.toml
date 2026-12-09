@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 [versions]
-usp = "0.2.0"
+usp = "0.2.1"
 
 agp = "9.1.0"
 kotlin = "2.4.10"
