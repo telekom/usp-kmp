@@ -15,8 +15,7 @@ import de.telekom.usp.messages.proto.*
 import de.telekom.usp.mtp.MessageTransfer
 import de.telekom.usp.mtp.MessageTransferEvent
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.Clock
@@ -34,6 +33,16 @@ class MessageExchange(
 ) {
     // TODO: refactor constructor parameter MessageTransfer into MessageTransferFactory to not allow
     //       access to the MessageTransfer instance from other classes.
+
+    private val _notifications = MutableSharedFlow<Notify>(
+        replay = 0,
+        extraBufferCapacity = 16
+    )
+
+    /**
+     * Receives all Notify messages send to this controller.
+     */
+    val notifications: SharedFlow<Notify> = _notifications.asSharedFlow()
 
     private val pendingRequests = mutableMapOf<String, PendingRequest<*>>()
 
@@ -323,8 +332,11 @@ class MessageExchange(
             } else {
                 Logger.e { "Received error with unknown message id: $msg" }
             }
+        } else if (msg.isType(Header.MsgType.NOTIFY)) {
+            Logger.d { "Received notify message: $msg" }
+            _notifications.tryEmit(msg.notifyRequest)
         } else {
-            Logger.e { "Request handling not yet implemented: ${msg.body?.request}" }
+            Logger.w { "Request handling other than Notify not implemented: ${msg.body?.request}" }
         }
     }
 

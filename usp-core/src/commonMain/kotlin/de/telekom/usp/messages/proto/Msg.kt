@@ -156,6 +156,10 @@ val Msg.deregisterResponse: DeregisterResp
         return body!!.response!!.deregister_resp!!
     }
 
+fun Msg.isType(type: Header.MsgType): Boolean {
+    return header_?.msg_type == type
+}
+
 fun Msg.requireType(type: Header.MsgType) {
     if (header_?.msg_type != type) {
         throw IllegalStateException("Wrong type, requested: $type, actual: ${header_?.msg_type} for $this")
