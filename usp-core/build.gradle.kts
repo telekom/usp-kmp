@@ -77,16 +77,6 @@ wire {
 group = "de.telekom.usp"
 version = libs.versions.usp.get()
 
-publishing {
-    val repoDirectory: String by rootProject.extra
-    repositories {
-        maven {
-            name = "usp"
-            url = uri(repoDirectory)
-        }
-    }
-}
-
 /*
  * Kover configuration (see https://kotlin.github.io/kotlinx-kover/gradle-plugin/)
  */

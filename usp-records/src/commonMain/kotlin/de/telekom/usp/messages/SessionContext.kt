@@ -8,7 +8,7 @@ package de.telekom.usp.messages
 
 import de.telekom.usp.EndpointIdentifier
 import de.telekom.usp.record.proto.Record
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 
 class SessionContext(
     private val local: EndpointIdentifier,
